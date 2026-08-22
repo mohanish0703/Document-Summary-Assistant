@@ -3,6 +3,9 @@
 A production-quality full-stack web application that allows users to upload **PDF documents** or **images (PNG, JPG, JPEG)**, extracts readable text with high-accuracy parsing and Optical Character Recognition (OCR), and generates structured, intelligent summaries across selectable detail tiers (**Short**, **Medium**, and **Long**).
 
 ---
+## Live Demo
+
+🔗 **Live Application:** https://document-summary-assistant-xi-eight.vercel.app/
 
 ## 📑 Table of Contents
 
