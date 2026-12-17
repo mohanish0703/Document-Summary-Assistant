@@ -16,7 +16,6 @@ import {
   AppError,
 } from "@/lib/types";
 import { SAMPLE_DOCUMENTS } from "@/lib/sample-data";
-import { Sparkles, ShieldCheck, Zap, Layers } from "lucide-react";
 
 export default function Home() {
   const [appState, setAppState] = useState<
@@ -151,7 +150,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900">
+    <div className="min-h-screen bg-[#f8f7f2] font-sans text-[#202838]">
       <Header />
 
       <main className="flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -173,24 +172,13 @@ export default function Home() {
 
           {/* STATE 1: Landing / Upload Zone */}
           {appState === "idle" && (
-            <div className="space-y-6">
-              {/* Hero Banner */}
-              <div className="text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-700/10 mb-3">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-                  AI & OCR Powered Document Synthesis
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-                  Document Summary Assistant
-                </h2>
-                <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-                  Upload any PDF or image document and turn dense pages into
-                  structured executive summaries, actionable key takeaways, and
-                  core conceptual insights.
-                </p>
-              </div>
-
-              {/* Upload Zone */}
+            <section className="mx-auto max-w-[720px] text-center">
+              <h1 className="font-serif text-[clamp(38px,6vw,64px)] leading-tight tracking-[-0.045em]">
+                Summarize a <em className="text-indigo-700">document</em>
+              </h1>
+              <p className="mx-auto mb-8 mt-3 max-w-md text-[16px] leading-6 text-slate-600">
+                Upload a PDF or image, review the extracted text, then choose how detailed your summary should be.
+              </p>
               <UploadZone
                 onFileSelected={handleFileSelected}
                 onError={(err) => setError(err)}
@@ -202,52 +190,7 @@ export default function Home() {
                 onLoadSample={handleLoadSample}
                 disabled={false}
               />
-
-              {/* Value Proposition Highlights */}
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200/80">
-                <div className="flex items-start gap-3 rounded-xl bg-white p-4 border border-slate-200/60 shadow-xs">
-                  <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
-                    <Zap className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">
-                      Dual Extraction Pipeline
-                    </h4>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Native PDF text extraction and robust OCR for PNG/JPG images.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-xl bg-white p-4 border border-slate-200/60 shadow-xs">
-                  <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
-                    <Layers className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">
-                      Multi-Tier Synthesis
-                    </h4>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Short, Medium, and Long summaries with bullet points & themes.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3 rounded-xl bg-white p-4 border border-slate-200/60 shadow-xs">
-                  <div className="rounded-lg bg-amber-50 p-2 text-amber-600">
-                    <ShieldCheck className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-900">
-                      Zero-Setup Reliability
-                    </h4>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Built-in semantic engine ensures 100% testability with zero API keys required.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </section>
           )}
 
           {/* STATE 2: Processing (Extraction or Summarization) */}
@@ -292,18 +235,6 @@ export default function Home() {
           )}
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="mt-auto border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        <div className="mx-auto max-w-4xl px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>
-            <strong>Document Summary Assistant</strong> — Software Engineering Technical Assessment
-          </span>
-          <span className="text-slate-400">
-            Powered by Next.js, PDF.js, Tesseract.js & Google GenAI
-          </span>
-        </div>
-      </footer>
     </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  Sparkles,
   Copy,
   Check,
   Download,
@@ -169,11 +168,10 @@ ${summary.mainIdeas.map((idea) => `[${idea.category || "Concept"}] ${idea.title}
       {/* Top Action Header Card */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
-                <Sparkles className="h-3 w-3" />
-                {summary.engine === "gemini-ai" ? "Gemini AI Generated" : "Semantic Extracted"}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-slate-600">
+                {summary.engine === "gemini-ai" ? "Generated with Gemini" : "Extracted from the document"}
               </span>
               <span className="text-xs text-slate-400">•</span>
               <span className="text-xs font-medium text-slate-500 uppercase tracking-wider">
@@ -336,7 +334,7 @@ ${summary.mainIdeas.map((idea) => `[${idea.category || "Concept"}] ${idea.title}
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
               <BookOpen className="h-4 w-4" />
             </div>
-            <h3 className="text-base font-bold text-slate-900">Executive Summary</h3>
+            <h3 className="font-serif text-2xl tracking-tight text-slate-900">Summary</h3>
           </div>
 
           <div className="mt-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">

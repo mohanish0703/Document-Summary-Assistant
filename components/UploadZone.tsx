@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, DragEvent, ChangeEvent } from "react";
-import { UploadCloud, FileText, Image as ImageIcon, Sparkles, AlertTriangle } from "lucide-react";
+import { Upload } from "lucide-react";
 import { validateFile, formatFileSize, MAX_FILE_SIZE_BYTES } from "@/lib/file-validator";
 import { AppError } from "@/lib/types";
 
@@ -89,52 +89,29 @@ export function UploadZone({ onFileSelected, onError, isProcessing }: UploadZone
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
-        onClick={triggerPicker}
-        className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 ${
-          isDragOver
-            ? "border-indigo-600 bg-indigo-50/70 scale-[0.99] shadow-inner"
-            : "border-slate-300 bg-white hover:border-indigo-400 hover:bg-slate-50/80 shadow-sm"
-        } ${isProcessing ? "opacity-60 cursor-not-allowed pointer-events-none" : ""}`}
+        className={`relative rounded-2xl border border-dashed py-9 transition-colors focus-within:ring-2 focus-within:ring-indigo-600 ${isDragOver ? "border-indigo-600 bg-indigo-100" : "border-slate-400 bg-white hover:border-indigo-500"}`}
       >
-        {/* Upload Icon Circle */}
-        <div
-          className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-200 ${
-            isDragOver
-              ? "bg-indigo-600 text-white scale-110 shadow-md shadow-indigo-300"
-              : "bg-indigo-50 text-indigo-600 group-hover:scale-105 group-hover:bg-indigo-100"
-          }`}
-        >
-          <UploadCloud className="h-8 w-8" />
-        </div>
-
-        {/* Action Title */}
-        <h3 className="mt-5 text-base sm:text-lg font-semibold text-slate-900">
-          {isDragOver ? "Drop your document here" : "Upload your PDF or Image"}
-        </h3>
-
-        <p className="mt-1.5 text-sm text-slate-500 max-w-md">
-          Drag and drop your file here, or{" "}
-          <span className="font-semibold text-indigo-600 underline decoration-indigo-300 underline-offset-2">
-            browse from your device
-          </span>
-        </p>
-
-        {/* Supported Types Badges */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 text-xs font-medium text-slate-700">
-            <FileText className="h-3.5 w-3.5 text-red-500" />
-            PDF (.pdf)
-          </div>
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 text-xs font-medium text-slate-700">
-            <ImageIcon className="h-3.5 w-3.5 text-blue-500" />
-            PNG (.png)
-          </div>
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 text-xs font-medium text-slate-700">
-            <ImageIcon className="h-3.5 w-3.5 text-emerald-500" />
-            JPG / JPEG (.jpg)
-          </div>
-          <span className="text-xs text-slate-400">| Max {formatFileSize(MAX_FILE_SIZE_BYTES)}</span>
-        </div>
+        <svg className="mx-auto mb-3" width="132" height="98" viewBox="0 0 132 98" fill="none" aria-hidden="true">
+          <ellipse cx="66" cy="88" rx="51" ry="5" fill="#eeedf6"/>
+          <g stroke="#292a50" strokeWidth="1.6" strokeLinejoin="round">
+            <g transform="rotate(-15 50 52)">
+              <rect x="23" y="16" width="54" height="67" rx="5" fill="#ffda89"/>
+              <circle cx="38" cy="32" r="6" fill="#fff"/>
+              <path d="M23 62l16-15 13 13 8-8 17 16"/>
+            </g>
+            <g transform="rotate(10 78 50)">
+              <path d="M51 13q0-5 5-5h39l14 14v56q0 5-5 5H56q-5 0-5-5Z" fill="#edecff"/>
+              <path d="M95 8v14h14M62 26h20m-20 12h36m-36 9h36m-36 9h27m-27 9h33"/>
+              <path d="M61 45h30" stroke="#7367ee" strokeWidth="7" opacity=".45"/>
+            </g>
+          </g>
+        </svg>
+        <p className="text-lg font-semibold tracking-tight">{isDragOver ? "Release to upload" : "Drop your file here"}</p>
+        <p className="mt-1 text-sm text-slate-500">PDF, PNG, JPG or WebP · Up to {formatFileSize(MAX_FILE_SIZE_BYTES)}</p>
+        <button type="button" disabled={isProcessing} onClick={triggerPicker}
+          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-5 py-3 text-sm font-semibold text-white shadow-sm after:absolute after:inset-0 hover:bg-indigo-800">
+          <Upload size={16} /> Choose file
+        </button>
       </div>
     </div>
   );

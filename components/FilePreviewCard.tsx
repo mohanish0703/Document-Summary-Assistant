@@ -6,7 +6,6 @@ import {
   Image as ImageIcon,
   Trash2,
   RefreshCw,
-  Sparkles,
   ChevronDown,
   ChevronUp,
   Copy,
@@ -296,8 +295,7 @@ export function FilePreviewCard({
           disabled={isProcessing}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-200 hover:bg-indigo-700 active:scale-[0.98] transition disabled:opacity-50 disabled:pointer-events-none"
         >
-          <Sparkles className="h-4 w-4" />
-          Generate Summary
+          Summarize document
         </button>
       </div>
     </div>
